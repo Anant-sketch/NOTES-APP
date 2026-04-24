@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Management</title>
+    <meta name="description" content="A full-stack notes management application">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Notes<span class="highlight">App</span></h1>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search notes by title or category..." aria-label="Search notes">
+            </div>
+        </header>
+
+        <main class="main-content">
+            <aside class="sidebar">
+                <div class="add-note-card">
+                    <h2>Add New Note</h2>
+                    <form id="addNoteForm">
+                        <div class="form-group">
+                            <label for="noteTitle">Title</label>
+                            <input type="text" id="noteTitle" required placeholder="Enter note title">
+                        </div>
+                        <div class="form-group">
+                            <label for="noteCategory">Category</label>
+                            <input type="text" id="noteCategory" placeholder="e.g. Work, Personal">
+                        </div>
+                        <div class="form-group">
+                            <label for="noteContent">Content</label>
+                            <textarea id="noteContent" required rows="5" placeholder="Write your note here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" id="submitNoteBtn">Save Note</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="notes-section">
+                <div class="notes-header">
+                    <h2>Your Notes</h2>
+                    <span id="notesCount" class="notes-count">0 notes</span>
+                </div>
+                <div id="notesContainer" class="notes-grid">
+                    <!-- Notes will be dynamically inserted here by JavaScript -->
+                    <div class="loading-state">Loading notes...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
